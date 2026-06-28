@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Caixinha de Investimentos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="caixinha-header">
+            <div class="box-icon">📦</div>
+            <h2 id="saudacao-usuario">Olá!</h2>
+            <h1 id="saldo-caixinha">R$ 0,00</h1>
+            
+            <div class="cdi-config">
+                <label for="input-cdi">Rendimento atual (% do CDI):</label>
+                <input type="number" id="input-cdi" value="100" min="1">
+            </div>
+        </header>
+
+        <section class="meta-section">
+            <div class="meta-header">
+                <span>Sua Meta Objetivo</span>
+                <input type="text" id="input-meta-valor" value="R$ 1.000,00">
+            </div>
+            <div class="barra-progresso-container">
+                <div id="barra-progresso-preenchimento" class="barra-progresso-preenchimento"></div>
+            </div>
+            <div class="meta-footer">
+                <span id="texto-porcentagem-meta">0% alcançado</span>
+                <div id="frase-conquista" class="frase-conquista">Comece a poupar para atingir seus alvos! 🎯</div>
+            </div>
+        </section>
+
+        <section class="rendimento-section">
+            <button id="btn-simular" class="btn-simular">📊 Ver Projeções de Rendimento Líquido</button>
+            
+            <div id="painel-detalhes-rendimento" class="detalhes-rendimento escondido">
+                <h4>Crescimento Líquido Estimado (Já com IR):</h4>
+                
+                <table class="tabela-rendimentos">
+                    <thead>
+                        <tr>
+                            <th>Prazo</th>
+                            <th>Rendimento</th>
+                            <th>Total Final</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1 mês</strong></td>
+                            <td id="rend-1m" class="positivo">R$ 0,00</td>
+                            <td id="total-1m">R$ 0,00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>6 meses</strong></td>
+                            <td id="rend-6m" class="positivo">R$ 0,00</td>
+                            <td id="total-6m">R$ 0,00</td>
+                        </tr>
+                        <tr>
+                            <td><strong>1 ano</strong></td>
+                            <td id="rend-12m" class="positivo">R$ 0,00</td>
+                            <td id="total-12m">R$ 0,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="aviso-ir">*Cálculo utiliza juros compostos com alíquotas regressivas de IR (22,5% a 17,5%).</p>
+            </div>
+        </section>
+
+        <section class="controle-form">
+            <div class="input-box">
+                <label for="valor-movimentacao">Valor da Operação</label>
+                <input type="text" id="valor-movimentacao" value="R$ 0,00">
+            </div>
+
+<!-- Coloque isso dentro da tag <head> do seu index.html -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Coloque isso logo ACIMA da <section class="historico-section"> -->
+<section class="grafico-section">
+    <h3>Onde você mais gastou</h3>
+    <div class="canvas-container">
+        <canvas id="graficoGastos"></canvas>
+    </div>
+</section>
+
+            <div class="input-box">
+                <label for="descricao-movimentacao">Descrição / Categoria</label>
+                <input type="text" id="descricao-movimentacao" placeholder="Ex: Salário, Mercado, Luz...">
+            </div>
+            
+            <div class="botoes-acao">
+                <button id="btn-guardar" class="btn btn-guardar">＋ Guardar / Investir</button>
+                <button id="btn-retirar" class="btn btn-retirar">－ Retirar / Gasto</button>
+            </div>
+        </section>
+
+        <section class="historico-section">
+            <h3>Acompanhamento de Fluxo</h3>
+            <div id="lista-movimentacoes" class="lista-movimentacoes">
+                <p class="lista-vazia">Nenhuma movimentação registrada ainda.</p>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <button id="btn-resetar-app" class="btn-resetar">⚙️ Limpar todos os dados</button>
+        </footer>
+    </div>
+
+    <div id="modal-onboarding" class="modal-overlay escondido">
+        <div class="modal-content">
+            <h3>Boas-vindas! 🎉</h3>
+            <p>Identificamos que este é o seu primeiro acesso. Como você quer ser chamado?</p>
+            <input type="text" id="input-nome-usuario" placeholder="Digite seu nome aqui...">
+            <button id="btn-salvar-nome">Começar a Poupar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

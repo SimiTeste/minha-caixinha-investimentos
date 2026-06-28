@@ -1,0 +1,331 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px; 
+}
+
+.app-container {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 400px; 
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Painel da Caixinha */
+.caixinha-header {
+    text-align: center;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 16px;
+}
+
+.box-icon {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.caixinha-header h2 {
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+#saldo-caixinha {
+    font-size: 32px; 
+    font-weight: 700;
+    margin: 4px 0;
+    word-wrap: break-word;
+}
+
+.cdi-config {
+    margin-top: 12px;
+    font-size: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.cdi-config input {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white;
+    border-radius: 6px;
+    padding: 4px 6px;
+    width: 55px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 13px;
+    outline: none;
+}
+
+/* Seção da Meta Objetivo */
+.meta-section {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+}
+
+.meta-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.meta-header input {
+    background: none;
+    border: none;
+    border-bottom: 1px dashed #cbd5e1;
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 13px;
+    width: 90px;
+    text-align: right;
+    outline: none;
+}
+
+.meta-header input:focus { border-bottom-color: #0284c7; }
+
+.barra-progresso-container {
+    width: 100%;
+    height: 8px;
+    background-color: #e2e8f0;
+    border-radius: 10px;
+    margin: 8px 0 4px 0;
+    overflow: hidden;
+}
+
+.barra-progresso-preenchimento {
+    width: 0%;
+    height: 100%;
+    background-color: #10b981;
+    border-radius: 10px;
+    transition: width 0.4s ease-out, background-color 0.3s;
+}
+
+.meta-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+    color: #64748b;
+}
+
+#texto-porcentagem-meta {
+    text-align: right;
+    font-weight: 500;
+}
+
+/* NOVO: Estilo da frase motivacional de gamificação */
+.frase-conquista {
+    font-size: 11px;
+    font-weight: 600;
+    color: #0284c7;
+    margin-top: 2px;
+    text-align: left;
+    transition: color 0.3s;
+}
+
+/* Seção de Rendimentos (Tabela Atualizada) */
+.rendimento-section {
+    margin-bottom: 20px;
+}
+
+.btn-simular {
+    width: 100%;
+    background-color: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #0369a1;
+    padding: 12px; 
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-simular:hover { background-color: #e2e8f0; }
+
+.detalhes-rendimento {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 10px;
+}
+
+.detalhes-rendimento h4 {
+    font-size: 11px;
+    color: #64748b;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+/* NOVO: Estilo da Tabela de Prazos */
+.tabela-rendimentos {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    text-align: left;
+    margin-bottom: 8px;
+}
+
+.tabela-rendimentos th {
+    color: #64748b;
+    font-weight: 600;
+    padding: 6px 4px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tabela-rendimentos td {
+    padding: 8px 4px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+}
+
+.aviso-ir {
+    font-size: 10px;
+    color: #94a3b8;
+    line-height: 1.2;
+}
+
+.escondido { display: none !important; }
+.positivo { color: #10b981; font-weight: 600; }
+.negativo { color: #ef4444; }
+
+/* Formulário */
+.controle-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.input-box { display: flex; flex-direction: column; gap: 6px; }
+.input-box label { font-size: 12px; font-weight: 600; color: #64748b; }
+.input-box input {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 15px; 
+    outline: none;
+    background-color: #f8fafc;
+}
+.input-box input:focus { border-color: #0284c7; background-color: #ffffff; }
+
+.botoes-acao { display: flex; gap: 10px; }
+.btn {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-guardar { background-color: #10b981; color: white; }
+.btn-retirar { background-color: #ef4444; color: white; }
+.btn:active { transform: scale(0.98); }
+
+/* Histórico */
+.historico-section h3 { font-size: 14px; color: #64748b; margin-bottom: 10px; }
+.lista-movimentacoes { display: flex; flex-direction: column; gap: 8px; max-height: 120px; overflow-y: auto; }
+.lista-vazia { font-size: 13px; color: #94a3b8; text-align: center; padding: 16px; }
+
+.card-movimentacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8fafc;
+    padding: 12px;
+    border-radius: 10px;
+    border-left: 4px solid #cbd5e1;
+}
+.card-movimentacao.investimento { border-left-color: #10b981; }
+.card-movimentacao.gasto { border-left-color: #ef4444; }
+.info-mov { display: flex; flex-direction: column; gap: 2px; }
+.info-mov .desc { font-size: 14px; font-weight: 600; color: #1e293b; }
+.info-mov .tipo-tag { font-size: 11px; color: #64748b; }
+.valor-mov { font-size: 14px; font-weight: 700; }
+.valor-mov.positivo { color: #10b981; }
+.valor-mov.negativo { color: #ef4444; }
+
+/* Rodapé Configurações / Reset */
+.app-footer {
+    margin-top: 20px;
+    text-align: center;
+    border-top: 1px dashed #e2e8f0;
+    padding-top: 12px;
+}
+
+.btn-resetar {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 500;
+}
+.btn-resetar:hover { color: #ef4444; }
+
+/* Modal de Boas-vindas */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(4px);
+    display: flex; justify-content: center; align-items: center;
+    z-index: 999; padding: 16px;
+}
+.modal-content { background-color: #ffffff; padding: 24px; border-radius: 20px; width: 100%; max-width: 340px; text-align: center; }
+.modal-content h3 { font-size: 18px; color: #0f172a; margin-bottom: 8px; }
+.modal-content p { font-size: 13px; color: #475569; margin-bottom: 16px; line-height: 1.5; }
+.modal-content input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 10px; margin-bottom: 14px; outline: none; font-size: 15px; text-align: center; }
+.modal-content button { width: 100%; background-color: #0284c7; color: white; border: none; padding: 14px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 14px; }
+
+/* Seção do Gráfico de Gastos */
+.grafico-section {
+    margin-bottom: 20px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+.grafico-section h3 {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.canvas-container {
+    width: 100%;
+    max-height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
